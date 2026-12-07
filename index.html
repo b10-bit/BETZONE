@@ -6,85 +6,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101810">
   <title>BETZONE - Pronostics sportifs</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101810;
-      color: white;
-    }
-    header {
-      padding: 22px;
-      background: #19251c;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo { color: #35df82; font-size: 27px; font-weight: bold; }
-    main { padding: 22px; max-width: 850px; margin: auto; }
-    .hero {
-      background: #1d3022;
-      padding: 28px 20px;
-      border-radius: 16px;
-      margin-bottom: 25px;
-    }
-    h1 { color: #35df82; }
-    .games {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .game {
-      background: #1b2920;
-      padding: 22px 12px;
-      border-radius: 14px;
-      border: 1px solid #304c37;
-      text-align: center;
-    }
-    .game span { font-size: 30px; }
-    button {
-      background: #20c76c;
-      color: #07140b;
-      border: 0;
-      padding: 13px 20px;
-      border-radius: 9px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #9aab9e;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="logo">BETZONE</div>
-    <button onclick="location.href='#pronostics'">Découvrir</button>
-  </header>
 
-  <main>
-    <section class="hero">
-      <h1>Bienvenue sur BETZONE</h1>
-      <p>Pronostics sportifs et analyses en un seul endroit.</p>
-      <p>Football réel, FIFA virtuel, Apple of Fortune et Crash.</p>
-      <button onclick="location.href='#pronostics'">
-        Voir les pronostics
-      </button>
-    </section>
+<header>
+  <div class="logo">BETZONE</div>
+  <button onclick="location.href='connexion.html'">
+    Connexion
+  </button>
+</header>
 
-    <h2 id="pronostics">Nos catégories</h2>
+<main>
+  <section class="hero">
+    <h1>Bienvenue sur BETZONE</h1>
+    <p>Pronostics sportifs et analyses en un seul endroit.</p>
+    <p>Football réel, FIFA virtuel, Apple of Fortune et Crash.</p>
+    <button onclick="location.href='inscription.html'">
+      Créer un compte
+    </button>
+  </section>
 
-    <div class="games">
-      <div class="game"><span>⚽</span><h3>Football réel</h3></div>
-      <div class="game"><span>🎮</span><h3>FIFA virtuel</h3></div>
-      <div class="game"><span>🍎</span><h3>Apple of Fortune</h3></div>
-      <div class="game"><span>🚀</span><h3>Crash</h3></div>
+  <h2>Nos catégories de pronostics</h2>
+
+  <div class="games">
+    <div class="game">
+      <span>⚽</span>
+      <h3>Football réel</h3>
+      <button data-category="Football réel">Découvrir</button>
     </div>
-  </main>
 
-  <footer>BETZONE © 2026 - Pronostics et analyses</footer>
+    <div class="game">
+      <span>🎮</span>
+      <h3>FIFA virtuel</h3>
+      <button data-category="FIFA virtuel">Découvrir</button>
+    </div>
+
+    <div class="game">
+      <span>🍎</span>
+      <h3>Apple of Fortune</h3>
+      <button data-category="Apple of Fortune">Découvrir</button>
+    </div>
+
+    <div class="game">
+      <span>🚀</span>
+      <h3>Crash</h3>
+      <button data-category="Crash">Découvrir</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  BETZONE © 2026 - Pronostics et analyses
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
