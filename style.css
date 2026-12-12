@@ -158,12 +158,11 @@ footer {
 
 /* Images animées des catégories */
 .game-icon {
-  width: 100%;
-  max-width: 160px;
-  height: auto;
+  width: 90px;
+  height: 90px;
   object-fit: contain;
   display: block;
   margin: 0 auto 15px;
-  border-radius: 0;
-  background: transparent;
+  border-radius: 10px;
+  background: #080d0a;
 }
