@@ -133,9 +133,9 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .games {
-    grid-template-columns: 1fr;
-  }
+ .game-icon {
+  max-width: 140px;
+}
 
   h1 {
     font-size: 25px;
@@ -148,20 +148,22 @@ footer {
 
 /* Logo BETZONE */
 .logo-image {
-  width: min(240px, 75vw);
+  width: min(280px, 80vw);
   height: auto;
+  max-width: 100%;
   display: block;
   margin: 0 auto;
+  border-radius: 0;
 }
 
 /* Images animées des catégories */
-
 .game-icon {
-  width: 90px;
-  height: 90px;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
   object-fit: contain;
   display: block;
   margin: 0 auto 15px;
-  border-radius: 10px;
-  background: #080d0a;
+  border-radius: 0;
+  background: transparent;
 }
