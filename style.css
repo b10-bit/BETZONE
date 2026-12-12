@@ -145,3 +145,21 @@ footer {
     padding: 25px 15px;
   }
 }
+
+/* Logo BETZONE */
+.logo-image {
+  width: min(240px, 75vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Images animées des catégories */
+.game-icon {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+}
