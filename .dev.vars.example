@@ -1,0 +1,4 @@
+# Copie ce fichier en ".dev.vars" pour tester sur ton ordinateur (jamais sur GitHub).
+ADMIN_PASSWORD=choisis-un-mot-de-passe-long
+SESSION_SECRET=une-longue-phrase-aleatoire-de-40-caracteres-minimum
+INGEST_KEY=cle-optionnelle-pour-l-automatisation
