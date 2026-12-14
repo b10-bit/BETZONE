@@ -1,0 +1,25 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="images/betzone-logo.gif"><link rel="stylesheet" href="css/style.css"><title>Accès permanent – BETZONE</title></head><body>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="images/betzone-logo.gif" width="512" height="512" alt="BETZONE"></a><nav><a href="index.html">Accueil</a></nav></div></header>
+<main><div class="wrap">
+<h1>Débloquer l'accès <span>permanent</span></h1>
+<p class="lead" style="margin-left:0" id="state"></p>
+<section class="panel" id="flow">
+<ol class="steps">
+<li><strong>Choisis un partenaire</strong> parmi 1xBet, MelBet ou WinWin Bet.
+<div class="partners"><label><input type="radio" name="partner" value="1xBet" checked> 1xBet</label><label><input type="radio" name="partner" value="MelBet"> MelBet</label><label><input type="radio" name="partner" value="WinWin Bet"> WinWin Bet</label></div></li>
+<li><strong>Suis le lien partenaire</strong> et les conditions officielles applicables.
+<div class="row" style="margin-top:6px"><a class="btn ghost small hidden" id="plink" target="_blank" rel="noopener sponsored">Ouvrir le site du partenaire</a><span class="counter" id="pnone">Les liens partenaires seront ajoutés par l'administrateur dans <code>public/js/config.js</code>.</span></div></li>
+<li><strong>Envoie une preuve de validation</strong> pour vérification par l'administrateur.
+<form id="proof" style="margin-top:8px">
+<label class="f">Identifiant de ton compte chez le partenaire (jamais le mot de passe)<input type="text" name="account" maxlength="100" required></label>
+<label class="f">Ton contact (WhatsApp ou e-mail)<input type="text" name="contact" maxlength="100" required></label>
+<label class="f">Capture d'écran de preuve<input type="file" name="file" accept="image/png,image/jpeg,image/webp" required></label>
+<label class="f">Note (facultatif)<textarea name="note" maxlength="500" style="min-height:70px"></textarea></label>
+<div class="notice warn">Ne communique <strong>jamais</strong> ton mot de passe de bookmaker. BETZONE ne te le demandera jamais.</div>
+<button class="btn" type="submit">Envoyer pour vérification</button><div class="msg" id="pmsg"></div></form></li>
+<li><strong>Après validation</strong>, ton accès permanent et gratuit s'active automatiquement sur cet appareil, et tu reçois un code de récupération pour les autres appareils.</li>
+</ol></section>
+<section class="panel"><h2>J'ai déjà un code</h2><form id="redeem" class="row"><input type="text" name="code" placeholder="Code à 12 caractères" maxlength="12" style="max-width:260px" required><button class="btn" type="submit">Activer</button></form><div class="msg" id="rmsg"></div></section>
+</div></main>
+<footer><div class="wrap"><p><strong>18+ uniquement.</strong> Jouez de façon responsable. Aucun gain n'est garanti.</p></div></footer>
+<script src="js/config.js"></script><script src="js/demo-api.js"></script><script src="js/app.js"></script><script src="js/unlock.js"></script></body></html>
