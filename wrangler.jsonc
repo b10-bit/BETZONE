@@ -1,5 +1,6 @@
+
 {
-  "name": "betzone",
+  "name": "betzone-site",
   "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
   "assets": {
@@ -8,6 +9,9 @@
     "run_worker_first": ["/api/*"]
   },
   "kv_namespaces": [
-    { "binding": "BETZONE_KV", "id": "REMPLACE_PAR_TON_ID_KV" }
+    {
+      "binding": "BETZONE_KV",
+      "id": "57524fba468d422dba7fc0e041a09592"
+    }
   ]
 }
