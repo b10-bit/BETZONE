@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Débloquer mon accès gratuit | BETZONE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 25px 15px;
+      background: #0b1020; color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 560px; margin: 35px auto;
+      background: #151e32; padding: 28px;
+      border-radius: 16px;
+    }
+    h1 { color: #39dc91; text-align: center; }
+    p { color: #c5cede; line-height: 1.6; }
+    label { display: block; margin-top: 18px; }
+    input, select, textarea {
+      width: 100%; margin-top: 8px; padding: 13px;
+      border: 1px solid #39465e; border-radius: 8px;
+      background: #0b1020; color: white; font-size: 15px;
+    }
+    button {
+      width: 100%; margin-top: 22px; padding: 15px;
+      border: 0; border-radius: 8px;
+      background: #20c77a; color: #07150e;
+      font-weight: bold; font-size: 16px; cursor: pointer;
+    }
+    button:disabled { opacity: .5; cursor: wait; }
+    .info { background: #202d45; padding: 13px; border-radius: 8px; }
+    #message { margin-top: 18px; font-weight: bold; }
+    a { color: #39dc91; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>BETZONE</h1>
+    <h2>Débloquer mon accès gratuit</h2>
+
+    <p>
+      Envoie ta preuve pour demander l'accès gratuit permanent
+      aux pronostics BETZONE. Ta demande sera vérifiée par
+      notre administrateur.
+    </p>
+
+    <div class="info">
+      <strong>Important :</strong>
+      N'envoie jamais ton mot de passe bookmaker.
+      Une capture d'écran de preuve est nécessaire.
+    </div>
+
+    <form id="proofForm">
+      <label>Choisir le partenaire</label>
+      <select id="partner" required>
+        <option value="">Sélectionner</option>
+        <option value="1xBet">1xBet</option>
+        <option value="MelBet">MelBet</option>
+        <option value="WinWin Bet">WinWin Bet</option>
+      </select>
+
+      <label>Identifiant de ton compte</label>
+      <input id="account" maxlength="100" required
+        placeholder="Ton identifiant bookmaker">
+
+      <label>Ton contact</label>
+      <input id="contact" maxlength="100" required
+        placeholder="Contact pour te joindre">
+
+      <label>Capture d'écran de la preuve</label>
+      <input id="image" type="file"
+        accept="image/png,image/jpeg,image/webp" required>
+
+      <label>Note complémentaire (facultatif)</label>
+      <textarea id="note" maxlength="500" rows="3"
+        placeholder="Informations complémentaires"></textarea>
+
+      <button id="submitButton" type="submit">
+        Envoyer ma preuve
+      </button>
+    </form>
+
+    <div id="message" role="status"></div>
+    <p><a href="/">Retour à BETZONE</a></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('proofForm');
+    const message = document.getElementById('message');
+    const button = document.getElementById('submitButton');
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      message.textContent = '';
+
+      const file = document.getElementById('image').files[0];
+
+      if (!file) {
+        message.textContent = 'Choisis une capture d’écran.';
+        return;
+      }
+
+      const allowed = ['image/png', 'image/jpeg', 'image/webp'];
+
+      if (!allowed.includes(file.type)) {
+        message.textContent = 'Format non accepté. Utilise PNG, JPG ou WebP.';
+        return;
+      }
+
+      if (file.size > 1.5 * 1024 * 1024) {
+        message.textContent = 'Image trop lourde : maximum 1,5 Mo.';
+        return;
+      }
+
+      if (/mot de passe|password|mdp/i.test(
+        document.getElementById('account').value +
+        document.getElementById('note').value
+      )) {
+        message.textContent = 'N’envoie jamais de mot de passe.';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Envoi en cours...';
+
+      try {
+        const image = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const response = await fetch('/api/proofs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            partner: document.getElementById('partner').value,
+            account: document.getElementById('account').value.trim(),
+            contact: document.getElementById('contact').value.trim(),
+            note: document.getElementById('note').value.trim(),
+            image: image
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || result.message || 'Envoi impossible.');
+        }
+
+        message.textContent =
+          '✓ Preuve envoyée ! Ta demande est en attente de vérification.';
+        form.reset();
+
+      } catch (error) {
+        message.textContent = 'Erreur : ' + error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Envoyer ma preuve';
+      }
+    });
+  </script>
+</body>
+</html>
