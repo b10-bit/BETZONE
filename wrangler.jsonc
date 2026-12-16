@@ -1,4 +1,3 @@
-
 {
   "name": "betzone-site",
   "main": "src/worker.js",
@@ -6,12 +5,22 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
   "kv_namespaces": [
     {
       "binding": "BETZONE_KV",
       "id": "57524fba468d422dba7fc0e041a09592"
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "triggers": {
+    "crons": [
+      "0 * * * *"
+    ]
+  }
 }
