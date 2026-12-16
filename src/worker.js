@@ -206,51 +206,77 @@ async function handleAdmin(req, env, url, path) {
 
 
 const AUTO_CATEGORIES = ['fifa-virtuel', 'apple-of-fortune', 'crash'];
-const AUTO_TOPICS = {
+const AUTO_CONTENT = {
   'fifa-virtuel': [
-    'Comment lire les cotes sans inventer de match ni de résultat',
-    'Comprendre la variance des matchs FIFA virtuels',
-    'Éviter les décisions impulsives pendant une session',
-    'Gérer son budget sur les jeux virtuels'
+    {
+      title: 'FIFA virtuel : observer avant de décider',
+      description: "Les rencontres FIFA virtuelles sont générées par un système informatique. Sans flux officiel de matchs et de données vérifiables, BETZONE ne publie pas de rencontre, de score ou de cote inventés. Avant toute décision, prenez le temps de lire les informations réellement affichées par la plateforme et gardez à l'esprit qu'un résultat passé ne garantit pas le suivant. Définissez à l'avance une limite de dépense que vous pouvez vous permettre de perdre. Ne misez jamais pour récupérer une perte et faites une pause si vous ressentez de la pression. Cette publication est un rappel de prudence, pas une sélection de pari ni une prédiction. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'FIFA virtuel : comprendre les limites des statistiques',
+      description: "Les statistiques et les résultats précédents peuvent décrire ce qui s'est déjà produit, mais ils ne permettent pas d'affirmer avec certitude ce qui arrivera dans une prochaine rencontre virtuelle. BETZONE ne dispose pas ici d'un flux officiel permettant de vérifier les matchs en cours, les équipes ou les cotes des partenaires. Nous préférons donc ne pas inventer de données. Si vous consultez les informations d'un opérateur, vérifiez-les directement sur sa plateforme et ne confondez pas une tendance passée avec une garantie. Fixez un budget strict, évitez les mises impulsives et arrêtez-vous lorsque votre limite est atteinte. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'FIFA virtuel : garder le contrôle de son budget',
+      description: "Une session de jeu virtuel peut s'enchaîner rapidement et donner envie de prendre des décisions précipitées. Avant de commencer, choisissez une somme maximale consacrée au divertissement et ne la dépassez pas. N'empruntez pas pour jouer, ne touchez pas à l'argent destiné aux dépenses essentielles et ne cherchez pas à compenser une perte par une mise plus élevée. Les informations disponibles peuvent être incomplètes ou changer rapidement ; vérifiez toujours les détails directement auprès de l'opérateur. BETZONE ne présente pas ce contenu comme un pronostic sur une rencontre précise. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'FIFA virtuel : ne pas confondre tendance et certitude',
+      description: "Une série de victoires ou de défaites peut attirer l'attention, mais elle ne constitue pas une preuve qu'un résultat va se répéter. Les rencontres virtuelles dépendent du système de jeu et les données non vérifiées ne doivent pas être utilisées comme certitudes. En l'absence de données officielles en direct, BETZONE ne nomme aucun match et ne fournit aucune cote supposée. Prenez vos décisions sans précipitation, définissez une limite de temps et de dépense, puis respectez-la. Si le jeu cesse d'être un divertissement, faites une pause et demandez de l'aide. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    }
   ],
   'apple-of-fortune': [
-    'Comprendre le caractère aléatoire des cases',
-    'Fixer une limite de perte avant une session',
-    'Pourquoi aucune méthode ne garantit une case sûre',
-    'Savoir faire une pause et arrêter une session'
+    {
+      title: 'Apple of Fortune : aucune case sûre à l’avance',
+      description: "Apple of Fortune comporte des résultats aléatoires. Aucune méthode, suite de choix ou observation des manches précédentes ne permet de connaître avec certitude la prochaine case. Une série favorable ne rend pas automatiquement le prochain choix plus sûr. Méfiez-vous des systèmes qui promettent une réussite garantie ou prétendent révéler un schéma secret. Si vous choisissez de jouer, fixez avant la session une limite de dépense et une limite de temps. Ne poursuivez pas vos pertes et n'utilisez jamais l'argent nécessaire à vos besoins essentiels. Cette publication explique le risque ; elle ne prédit pas les cases. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'Apple of Fortune : se méfier des fausses méthodes',
+      description: "Les conseils qui promettent de trouver à coup sûr les bonnes cases dans Apple of Fortune ne peuvent pas garantir le résultat d'un jeu aléatoire. Des captures d'écran, des suites de manches ou des témoignages ne prouvent pas qu'une méthode fonctionnera lors de votre prochaine session. Gardez un regard critique sur les prédictions présentées comme certaines. Le choix le plus prudent reste de ne pas jouer avec de l'argent que vous ne pouvez pas perdre. Si vous jouez, établissez une limite stricte à l'avance et arrêtez-vous dès qu'elle est atteinte. Aucun contenu BETZONE ne peut transformer un résultat aléatoire en certitude. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'Apple of Fortune : fixer ses limites avant la session',
+      description: "Avant d'ouvrir une session Apple of Fortune, décidez du montant maximal que vous acceptez de consacrer au jeu et du temps que vous souhaitez y passer. Ces limites doivent être fixées avant de commencer, pas après une victoire ou une perte. N'augmentez pas votre mise pour tenter de récupérer ce qui a été perdu. Les résultats des cases sont aléatoires et les manches précédentes ne révèlent pas la prochaine. Si vous vous sentez frustré, pressé ou incapable de vous arrêter, fermez le jeu et faites une pause. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'Apple of Fortune : les manches passées ne prédisent pas',
+      description: "Il est naturel de chercher des régularités après plusieurs manches, mais une séquence observée ne permet pas de connaître la prochaine issue d'Apple of Fortune. Les résultats sont aléatoires et aucune case ne peut être annoncée comme certaine à l'avance. Les tableaux, astuces ou prédictions diffusés en ligne doivent donc être considérés avec prudence, surtout lorsqu'ils promettent des gains. BETZONE ne prétend pas identifier une case gagnante. Jouer comporte un risque de perte ; choisissez de ne pas jouer si ce risque vous met en difficulté. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    }
   ],
   'crash': [
-    'Pourquoi le prochain multiplicateur est imprévisible',
-    'Fixer une limite de perte et respecter son budget',
-    'Éviter de poursuivre les pertes',
-    'Comprendre pourquoi les manches sont indépendantes'
+    {
+      title: 'Crash : le prochain multiplicateur est imprévisible',
+      description: "Dans un jeu Crash, le multiplicateur auquel une manche s'arrête ne peut pas être annoncé avec certitude à partir des manches précédentes. Une longue série de résultats bas ne signifie pas qu'un résultat élevé doit arriver ensuite. De même, un multiplicateur élevé ne garantit pas que la manche suivante sera similaire. Méfiez-vous des prédictions qui affirment connaître le prochain arrêt ou proposent une méthode infaillible. Si vous jouez, fixez un budget et une durée maximale avant de commencer. N'augmentez pas les mises pour récupérer une perte. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'Crash : ne pas poursuivre les pertes',
+      description: "Après une perte dans un jeu Crash, il peut être tentant d'augmenter la mise pour essayer de retrouver rapidement son argent. Cette réaction peut aggraver les pertes et faire dépasser le budget prévu. Le résultat de la prochaine manche reste imprévisible : aucune série passée ne garantit un multiplicateur futur. La meilleure protection consiste à définir une limite de dépense avant de jouer, à ne jamais emprunter pour miser et à arrêter la session lorsque la limite est atteinte. Une pause est préférable à une décision prise sous le coup de l'émotion. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'Crash : comprendre les séries de résultats',
+      description: "Les séries de multiplicateurs peuvent donner l'impression qu'un schéma se dessine, mais elles ne permettent pas de connaître le résultat de la prochaine manche. Les jeux Crash reposent sur un mécanisme aléatoire et les résultats futurs ne sont pas garantis par les observations passées. Les outils ou personnes qui promettent de prédire chaque manche doivent être abordés avec beaucoup de prudence. BETZONE ne publie pas de multiplicateur futur présenté comme certain. Gardez le jeu dans un cadre de divertissement, avec une limite de temps et d'argent définie à l'avance. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    },
+    {
+      title: 'Crash : définir une limite avant de jouer',
+      description: "Le rythme rapide d'un jeu Crash peut rendre difficile le respect de son budget. Avant toute session, déterminez une somme maximale que vous pouvez perdre sans conséquence sur vos dépenses essentielles, puis arrêtez-vous lorsque cette limite est atteinte. Évitez de jouer lorsque vous êtes fatigué, contrarié ou sous pression. Aucun calcul basé uniquement sur les manches précédentes ne peut garantir le prochain multiplicateur. Ne considérez pas une victoire comme une raison d'augmenter automatiquement votre mise. Si le jeu devient difficile à contrôler, faites une pause et cherchez du soutien. Analyse informative, sans garantie de résultat. Jouez de manière responsable."
+    }
   ]
 };
 
 async function publishAutomaticAnalysis(env, category, hourSlot) {
   const marker = 'auto:published:' + category + ':' + hourSlot;
   if (await env.BETZONE_KV.get(marker)) return;
-  const topics = AUTO_TOPICS[category];
-  const topic = topics[hourSlot % topics.length];
+  const entries = AUTO_CONTENT[category];
+  if (!entries || !entries.length) return;
+  const entry = entries[hourSlot % entries.length];
   const date = new Date(hourSlot * 3600000).toISOString().slice(0, 10);
-  const generated = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
-    messages: [
-      { role: 'system', content: 'Tu es le rédacteur pédagogique de BETZONE. Tu écris en français clair, sans promesse de gain. Tu ne prétends jamais prédire un jeu aléatoire.' },
-      { role: 'user', content: 'Rédige une publication courte et originale pour la catégorie ' + category + '. Sujet : ' + topic + '. Retourne uniquement un objet JSON avec les champs title (titre de 5 à 12 mots) et description (120 à 220 mots). Règles impératives : ne cite aucun match, aucune équipe, aucune cote réelle, aucun multiplicateur à venir, aucun chiffre statistique inventé. Pour FIFA virtuel, ne crée pas de faux matchs ou résultats. Pour Apple of Fortune et Crash, explique que les résultats sont aléatoires et non prévisibles. Donne des conseils de prudence et de gestion du budget, sans inciter à augmenter les mises. Termine par : « Analyse informative, sans garantie de résultat. Jouez de manière responsable. »' }
-    ],
-    max_tokens: 300,
-    temperature: 0.7
-  });
-
-  let raw = String(generated?.response || '').trim();
-  raw = raw.replace(/^\x60\x60\x60(?:json)?\s*/i, '').replace(/\s*\x60\x60\x60$/, '');
-  let data;
-  try { data = JSON.parse(raw); } catch { data = { title: '', description: raw }; }
-  const title = String(data.title || '').trim().slice(0, 120);
-  const description = String(data.description || '').trim().slice(0, 5000);
-  if (!title || description.length < 80) throw new Error('Réponse IA incomplète pour ' + category);
-
-  const created = await createPrediction(env, { category, title, description, date, visible: true }, false);
+  const created = await createPrediction(env, {
+    category,
+    title: entry.title,
+    description: entry.description,
+    date,
+    visible: true
+  }, false);
   if (created.e) throw new Error(created.e);
   await env.BETZONE_KV.put(marker, created.p.id, { expirationTtl: 259200 });
 }
