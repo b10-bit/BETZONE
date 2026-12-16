@@ -204,7 +204,66 @@ async function handleAdmin(req, env, url, path) {
   return err('Route inconnue', 404);
 }
 
+
+const AUTO_CATEGORIES = ['fifa-virtuel', 'apple-of-fortune', 'crash'];
+const AUTO_TOPICS = {
+  'fifa-virtuel': [
+    'Comment lire les cotes sans inventer de match ni de résultat',
+    'Comprendre la variance des matchs FIFA virtuels',
+    'Éviter les décisions impulsives pendant une session',
+    'Gérer son budget sur les jeux virtuels'
+  ],
+  'apple-of-fortune': [
+    'Comprendre le caractère aléatoire des cases',
+    'Fixer une limite de perte avant une session',
+    'Pourquoi aucune méthode ne garantit une case sûre',
+    'Savoir faire une pause et arrêter une session'
+  ],
+  'crash': [
+    'Pourquoi le prochain multiplicateur est imprévisible',
+    'Fixer une limite de perte et respecter son budget',
+    'Éviter de poursuivre les pertes',
+    'Comprendre pourquoi les manches sont indépendantes'
+  ]
+};
+
+async function publishAutomaticAnalysis(env, category, hourSlot) {
+  const marker = 'auto:published:' + category + ':' + hourSlot;
+  if (await env.BETZONE_KV.get(marker)) return;
+  const topics = AUTO_TOPICS[category];
+  const topic = topics[hourSlot % topics.length];
+  const date = new Date(hourSlot * 3600000).toISOString().slice(0, 10);
+  const generated = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
+    messages: [
+      { role: 'system', content: 'Tu es le rédacteur pédagogique de BETZONE. Tu écris en français clair, sans promesse de gain. Tu ne prétends jamais prédire un jeu aléatoire.' },
+      { role: 'user', content: 'Rédige une publication courte et originale pour la catégorie ' + category + '. Sujet : ' + topic + '. Retourne uniquement un objet JSON avec les champs title (titre de 5 à 12 mots) et description (120 à 220 mots). Règles impératives : ne cite aucun match, aucune équipe, aucune cote réelle, aucun multiplicateur à venir, aucun chiffre statistique inventé. Pour FIFA virtuel, ne crée pas de faux matchs ou résultats. Pour Apple of Fortune et Crash, explique que les résultats sont aléatoires et non prévisibles. Donne des conseils de prudence et de gestion du budget, sans inciter à augmenter les mises. Termine par : « Analyse informative, sans garantie de résultat. Jouez de manière responsable. »' }
+    ],
+    max_tokens: 300,
+    temperature: 0.7
+  });
+
+  let raw = String(generated?.response || '').trim();
+  raw = raw.replace(/^\x60\x60\x60(?:json)?\s*/i, '').replace(/\s*\x60\x60\x60$/, '');
+  let data;
+  try { data = JSON.parse(raw); } catch { data = { title: '', description: raw }; }
+  const title = String(data.title || '').trim().slice(0, 120);
+  const description = String(data.description || '').trim().slice(0, 5000);
+  if (!title || description.length < 80) throw new Error('Réponse IA incomplète pour ' + category);
+
+  const created = await createPrediction(env, { category, title, description, date, visible: true }, false);
+  if (created.e) throw new Error(created.e);
+  await env.BETZONE_KV.put(marker, created.p.id, { expirationTtl: 259200 });
+}
+
 export default {
+  async scheduled(controller, env, ctx) {
+    if (!env.BETZONE_KV || !env.AI) return;
+    const hourSlot = Math.floor(controller.scheduledTime / 3600000);
+    for (const category of AUTO_CATEGORIES) {
+      try { await publishAutomaticAnalysis(env, category, hourSlot); }
+      catch (e) { console.error('BETZONE auto-publication error:', category, e?.message || e); }
+    }
+  },
   async fetch(req, env, ctx) {
     const url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
