@@ -283,7 +283,7 @@ async function publishAutomaticAnalysis(env, category, hourSlot) {
 
 export default {
   async scheduled(controller, env, ctx) {
-    if (!env.BETZONE_KV || !env.AI) return;
+    if (!env.BETZONE_KV) return;
     const hourSlot = Math.floor(controller.scheduledTime / 3600000);
     for (const category of AUTO_CATEGORIES) {
       try { await publishAutomaticAnalysis(env, category, hourSlot); }
