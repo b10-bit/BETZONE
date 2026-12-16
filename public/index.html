@@ -70,6 +70,67 @@
 </p>
   <p style="font-size:12px;">Offres soumises aux conditions de chaque bookmaker. Réservé aux personnes majeures (18+). Jouez de manière responsable.</p>
 </section>
+  
+<section class="panel" id="derniers-pronostics" style="margin:25px 0;">
+  <h2>Derniers <span>pronostics publiés</span></h2>
+  <div id="home-predictions">
+    <p class="counter">Chargement des pronostics...</p>
+  </div>
+</section>
+
+<script>
+(async function () {
+  const zone = document.getElementById('home-predictions');
+
+  try {
+    const response = await fetch('/api/predictions', {
+      credentials: 'same-origin'
+    });
+
+    if (!response.ok) throw new Error('Chargement impossible');
+
+    const data = await response.json();
+    const items = (data.items || []).slice(0, 4);
+
+    if (!items.length) {
+      zone.textContent = 'Aucun pronostic publié pour le moment.';
+      return;
+    }
+
+    const noms = {
+      'football-reel': 'Football réel',
+      'fifa-virtuel': 'FIFA virtuel',
+      'apple-of-fortune': 'Apple of Fortune',
+      'crash': 'Crash'
+    };
+
+    items.forEach(function (p) {
+      const article = document.createElement('article');
+      article.className = 'pred';
+
+      const titre = document.createElement('h3');
+      titre.textContent = p.title;
+
+      const categorie = document.createElement('p');
+      categorie.textContent = noms[p.category] || p.category;
+
+      const date = document.createElement('p');
+      date.textContent = 'Publié le ' + p.date.split('-').reverse().join('/');
+
+      const lien = document.createElement('a');
+      lien.className = 'btn small';
+      lien.href = p.category + '.html';
+      lien.textContent = 'Voir le pronostic';
+
+      article.append(titre, categorie, date, lien);
+      zone.appendChild(article);
+    });
+  } catch (error) {
+    zone.textContent = 'Impossible de charger les pronostics pour le moment.';
+  }
+})();
+</script>
+
   <h2>Nos <span>catégories</span></h2>
 <section class="grid">
 <article class="cat"><img src="images/football-reel.gif" width="506" height="332" alt="Ballon de football dans un stade"><div class="body"><h3>Football réel</h3><p>Pronostics sur de vrais matchs, avec coupons en capture d'écran.</p><a class="btn" href="football-reel.html">Découvrir</a></div></article>
