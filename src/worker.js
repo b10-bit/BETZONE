@@ -1,5 +1,5 @@
 // BETZONE - Worker Cloudflare : API + protection admin. Les fichiers du dossier /public sont servis tels quels.
-const CATS = ['football-reel'];
+const CATS = ['football-reel', 'football-confiance', 'football-grosse-cote'];
 const RESULTS = ['pending', 'won', 'lost', 'void'];
 const PARTNERS = ['1xBet', 'MelBet', 'WinWin Bet'];
 const FREE_LIMIT = 5;
