@@ -1,4 +1,4 @@
-const CAT = { 'football-reel': 'Football réel' };
+const CAT = { 'football-reel': 'Ancien football réel', 'football-confiance': 'Football réel – Coupon confiance', 'football-grosse-cote': 'Football réel – Grosse cote' };
 let editing = null;
 const say = (el, t, ok) => { el.textContent = t; el.className = 'msg ' + (ok ? 'ok' : 'ko'); };
 const today = () => new Date().toISOString().slice(0, 10);
