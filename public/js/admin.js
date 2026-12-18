@@ -14,7 +14,7 @@ $('#lf').addEventListener('submit', async e => {
 });
 $('#logout').addEventListener('click', async e => { e.preventDefault(); await api('/api/admin/logout', { method: 'POST', body: {} }); start(); });
 
-function resetForm() { editing = null; const f = $('#pf'); f.reset(); f.date.value = today(); $('#ftitle').replaceChildren('Ajouter un ', h('span', {}, 'pronostic')); $('#fcancel').classList.add('hidden'); }
+function resetForm() { editing = null; const f = $('#pf'); f.reset(); f.date.value = today(); $('#ftitle').replaceChildren('Ajouter un ', h('span', {}, 'coupon')); $('#fcancel').classList.add('hidden'); }
 $('#fcancel').addEventListener('click', resetForm);
 $('#pf').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, m = $('#fmsg');
@@ -23,7 +23,7 @@ $('#pf').addEventListener('submit', async e => {
     const img = await readImage(f.file.files[0]); if (img) body.image = img;
     const r = editing ? await api('/api/admin/predictions/' + editing, { method: 'PUT', body }) : await api('/api/admin/predictions', { method: 'POST', body });
     if (!r.ok) return say(m, r.data.error || 'Erreur', false);
-    say(m, 'Enregistré ✔', true); resetForm(); loadPreds();
+    say(m, 'Coupon enregistré ✔', true); resetForm(); loadPreds();
   } catch (x) { say(m, x.message, false); }
 });
 
@@ -44,7 +44,7 @@ async function loadPreds() {
 async function edit(id) {
   const r = await api('/api/admin/predictions/' + id), p = r.data.item, f = $('#pf');
   editing = id; f.category.value = p.category; f.date.value = p.date; f.title.value = p.title; f.description.value = p.description; f.visible.checked = p.visible;
-  $('#ftitle').replaceChildren('Modifier le ', h('span', {}, 'pronostic')); $('#fcancel').classList.remove('hidden'); say($('#fmsg'), 'Choisis une nouvelle image seulement pour remplacer l\'actuelle.', true); scrollTo({ top: 0, behavior: 'smooth' });
+  $('#ftitle').replaceChildren('Modifier le ', h('span', {}, 'coupon')); $('#fcancel').classList.remove('hidden'); say($('#fmsg'), 'Choisis une nouvelle image seulement pour remplacer l\'actuelle.', true); scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 async function loadProofs() {
