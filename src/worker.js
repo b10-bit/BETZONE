@@ -1,5 +1,5 @@
 // BETZONE - Worker Cloudflare : API + protection admin. Les fichiers du dossier /public sont servis tels quels.
-const CATS = ['football-reel', 'fifa-virtuel', 'apple-of-fortune', 'crash'];
+const CATS = ['football-reel'];
 const RESULTS = ['pending', 'won', 'lost', 'void'];
 const PARTNERS = ['1xBet', 'MelBet', 'WinWin Bet'];
 const FREE_LIMIT = 5;
@@ -86,7 +86,7 @@ async function handlePublic(req, env, url, path) {
 
   if (path === '/api/predictions' && req.method === 'GET') {
     const cat = url.searchParams.get('category');
-    let list = (await listAll(env, 'p:')).filter(p => p.visible && (!cat || p.category === cat));
+    let list = (await listAll(env, 'p:')).filter(p => p.visible && CATS.includes(p.category) && (!cat || p.category === cat));
     list.sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
     return json({ status, items: list.map(p => ({ ...meta(p), opened: v.state.opened.includes(p.id) })) }, 200, H);
   }
@@ -159,7 +159,7 @@ async function handleAdmin(req, env, url, path) {
   if (path === '/api/admin/logout') return json({ ok: true }, 200, { 'set-cookie': cookie('bz_admin', '', 0, url) });
 
   if (path === '/api/admin/predictions' && req.method === 'GET') {
-    const list = (await listAll(env, 'p:')).sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
+    const list = (await listAll(env, 'p:')).filter(p => CATS.includes(p.category)).sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
     return json({ items: list.map(p => ({ ...meta(p), visible: p.visible })) });
   }
   if (path === '/api/admin/predictions' && req.method === 'POST') {
@@ -205,7 +205,7 @@ async function handleAdmin(req, env, url, path) {
 }
 
 
-const AUTO_CATEGORIES = ['fifa-virtuel', 'apple-of-fortune', 'crash'];
+const AUTO_CATEGORIES = []; // publication automatique désactivée : Apple of Fortune renvoie vers Telegram.
 const AUTO_CONTENT = {
   'fifa-virtuel': [
     {
