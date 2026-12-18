@@ -4,7 +4,7 @@
 <section id="login" class="panel hidden" style="max-width:420px;margin:30px auto"><h2>Connexion <span>admin</span></h2><form id="lf"><input type="password" name="password" placeholder="Mot de passe administrateur" autocomplete="current-password" required><button class="btn" type="submit">Se connecter</button><div class="msg" id="lmsg"></div></form></section>
 <div id="app" class="hidden">
 <section class="panel"><h2 id="ftitle">Ajouter un <span>coupon</span></h2><p>Ajoute le coupon avec sa capture d’écran. Après le match, change son résultat en « Gagné » ou « Perdu » pour l’afficher dans la rubrique publique.</p>
-<form id="pf"><div class="row"><label class="f" style="flex:1;min-width:200px">Catégorie<select name="category"><option value="football-reel">Football réel</option></select></label><label class="f">Date de publication<input type="date" name="date" required></label></div>
+<form id="pf"><div class="row"><label class="f" style="flex:1;min-width:200px">Catégorie<select name="category"><option value="football-confiance">Football réel – Coupon confiance</option><option value="football-grosse-cote">Football réel – Grosse cote</option><option value="football-reel">Ancienne catégorie – Football réel</option></select></label><label class="f">Date de publication<input type="date" name="date" required></label></div>
 <label class="f">Titre du coupon<input type="text" name="title" maxlength="120" required></label>
 <label class="f">Description / détails du coupon<textarea name="description" maxlength="5000"></textarea></label>
 <label class="f">Image, GIF ou capture du coupon (facultatif)<input type="file" name="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
