@@ -37,7 +37,8 @@
 </section>
 <h2>Nos <span>catégories</span></h2>
 <section class="grid">
-<article class="cat"><img src="images/football-reel.gif" width="506" height="332" alt="Ballon de football dans un stade"><div class="body"><h3>Football réel</h3><p>Coupons sur de vrais matchs et leurs résultats.</p><a class="btn" href="football-reel.html">Découvrir</a></div></article>
+<article class="cat"><img src="images/football-reel.gif" width="506" height="332" alt="Ballon de football dans un stade"><div class="body"><h3>Football réel</h3><p><strong>Coupon confiance</strong><br>Coupons sélectionnés sur de vrais matchs.</p><a class="btn" href="football-reel.html">Découvrir</a></div></article>
+<article class="cat"><img src="images/football-reel.gif" width="506" height="332" alt="Ballon de football dans un stade"><div class="body"><h3>Football réel</h3><p><strong>Grosse cote</strong><br>Coupons à cote élevée sur de vrais matchs.</p><a class="btn" href="football-grosse-cote.html">Découvrir</a></div></article>
 <article class="cat"><img src="images/apple-of-fortune.gif" width="505" height="333" alt="Pomme verte Apple of Fortune"><div class="body"><h3>Apple of Fortune</h3><p>Accès au bot Telegram AmoBot Apple of Fortune.</p><a class="btn" href="apple-of-fortune.html">Découvrir</a></div></article>
 </section>
 <section class="panel" id="coupon-results">
@@ -60,8 +61,9 @@
    const card=document.createElement('article');card.className='result-card';
    const title=document.createElement('h3');title.textContent=p.title;
    const status=document.createElement('p');status.className='result-status '+(p.result==='won'?'result-won':'result-lost');status.textContent=p.result==='won'?'Coupon gagné':'Coupon perdu';
+   const category=document.createElement('p');category.className='result-date';category.textContent=p.category==='football-grosse-cote'?'Football réel – Grosse cote':p.category==='football-confiance'?'Football réel – Coupon confiance':'Football réel';
    const date=document.createElement('p');date.className='result-date';date.textContent='Date : '+p.date.split('-').reverse().join('/');
-   card.append(title,status,date);
+   card.append(category,title,status,date);
    if(p.resultNote){const note=document.createElement('p');note.className='result-note';note.textContent=p.resultNote;card.append(note);}
    zone.append(card);
   });
