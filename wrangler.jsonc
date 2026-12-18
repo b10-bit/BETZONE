@@ -14,10 +14,5 @@
       "binding": "BETZONE_KV",
       "id": "57524fba468d422dba7fc0e041a09592"
     }
-  ],
-  "triggers": {
-    "crons": [
-      "0 * * * *"
-    ]
-  }
+  ]
 }
